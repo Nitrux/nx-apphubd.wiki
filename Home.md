@@ -1,1 +1,7 @@
-Welcome to the nx-apphubd wiki!
+# Welcome to the NX AppHub Daemon wiki!
+
+![](https://raw.githubusercontent.com/Nitrux/luv-icon-theme/refs/heads/master/Luv/mimetypes/64/application-x-iso9660-appimage.svg)
+
+Please use the sidebar to the right to navigate this wiki. If information is missing, please create an issue or [create a PR](https://stackoverflow.com/questions/10642928/how-to-pull-request-a-wiki-page-on-github).
+
+NX AppHub Daemon is licensed under the BSD-3-Clause License.
