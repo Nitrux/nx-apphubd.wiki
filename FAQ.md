@@ -4,7 +4,7 @@ This FAQ digs into naming, usage quirks, and common confusion points.
 
 ## 1. What is NX AppHub Daemon?
 
-NX AppHub Daemon is a background service that watches for new or removed AppBoxes in the system and integrates them with the desktop — including `.desktop` files, icons, and file associations — without root access.
+NX AppHub Daemon is a background service that watches for new or removed AppBoxes in the system and integrates them with the desktop—including `.desktop` files, icons, and file associations—without root access.
 
 ## 2. Will NX AppHub Daemon integrate other AppImages?
 
