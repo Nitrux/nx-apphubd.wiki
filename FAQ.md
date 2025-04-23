@@ -54,3 +54,9 @@ Yes. NX AppHub Daemon will automatically remove the associated desktop launcher 
 ## 9. Is NX AppHub Daemon extensible?
 
 No. It is intentionally kept minimal. No plugin system and user-configurable extensions exist. It works based on the assumption that all AppBox files follow a consistent structure.
+
+## 10. How is NX AppHub Daemon different from appimaged in terms of sandboxing?
+
+Unlike `appimaged`, which only launches AppImages inside a Firejail sandbox if Firejail is available, NX AppHub Daemon does not rely on external heuristics to determine if it has to sandbox the application.
+
+Instead, AppBoxes define how they should be launched, including support for sandboxing using Firejail, Firejail, and AppArmor or Bubblewrap, as specified in their YAML definitions; this provides explicit control over sandboxing at build time.
