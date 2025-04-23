@@ -12,7 +12,7 @@ By design, it's not intended to integrate other Appimages than those existing as
 
 If an external AppImage is renamed to match the AppBox format and placed in the `~/.local/bin/nx-apphub/` directory, the daemon may integrate it, but this is not supported behavior.
 
-This is an edge case that bypasses AppBox validation. Future versions of the daemon may enforce stricter checks, so you should not rely on this behavior.
+This is an edge case that bypasses AppBox validation. Future daemon versions may enforce stricter checks, so you should not rely on this behavior.
 
 ## 3. How does NX AppHub Daemon differ from appimaged?
 
