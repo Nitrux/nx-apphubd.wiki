@@ -16,9 +16,23 @@ This is an edge case that bypasses AppBox validation. Future daemon versions may
 
 ## 3. How does NX AppHub Daemon differ from appimaged?
 
-Unlike `appimaged`, which tries to integrate any AppImage, NX AppHub Daemon only handles AppBox files placed in a specific directory; this avoids edge cases and integration errors.
+Unlike `appimaged`, which attempts to integrate any AppImage automatically, NX AppHub Daemon specifically handles only AppBox files placed in a dedicated directory. 
 
-NX AppHub Daemon does not require to be started by a service either.
+This focus avoids unexpected behavior, edge cases, and integration errors.
+
+NX AppHub Daemon also does not require a background service — it is a lightweight daemon designed to run when needed.
+
+For example, to clarify how they differ, here's a side-by-side comparison:
+
+| Feature | appimaged | NX AppHub Daemon |
+|:--------|:----------|:-----------|
+| Integration Scope     | Integrates any AppImage automatically, regardless of type                                              | Only integrates AppBoxes placed in a specific directory |
+| GUI vs CLI Detection  | No distinction—all integrated into the application menu                                                | Automatically distinguishes between GUI and CLI applications |
+| CLI Applications      | Added to the application menu like GUI apps which can cause confusion when the AppImage "doesn't work" if launched from the application menu | Hidden from the menu if `NoDisplay=true` is set; instead, a ZSH alias is created; CLI apps work as native commands in a shell |
+| GUI Applications      | Integrated into the application menu (launcher and icon)                                               | Integrated into the application menu (launcher and icon) if `NoDisplay=true` is absent |
+| Sandboxing            | Modifies desktop launcher to launch the AppImage using Firejail                                        | NX AppHub Daemon does not handle sandboxing; Users can declaratively sandbox AppBoxes at build time in their YAML, optional for personal use but required for [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps)|
+            
+This approach ensures CLI utilities behave like native shell commands, while only GUI applications appear in the menu, keeping the desktop environment clean, consistent, and user-friendly.
 
 ## 4. What files does NX AppHub Daemon generate?
 
