@@ -20,7 +20,7 @@ Unlike `appimaged`, which attempts to integrate any AppImage automatically, NX A
 
 This focus avoids unexpected behavior, edge cases, and integration errors.
 
-NX AppHub Daemon also does not require a background service — it is a lightweight daemon designed to run when needed.
+NX AppHub Daemon also does not require a background service—it is a lightweight daemon designed to run when needed.
 
 For example, to clarify how they differ, here's a side-by-side comparison:
 
