@@ -1,26 +1,26 @@
 # Overview
 
-This FAQ digs into naming, usage quirks, and common confusion points. 
+This FAQ covers naming, usage quirks, and common points of confusion. 
 
 ## 1. What is NX AppHub Daemon?
 
-NX AppHub Daemon is a background service that watches for new or removed AppBoxes in the system and integrates them with the desktop—including `.desktop` files, icons, and file associations—without root access.
+NX AppHub Daemon is a background service that monitors new or removed AppBoxes in the system and integrates them with the desktop—including `.desktop` files, icons, and file associations—without requiring root access.
 
-## 2. Will NX AppHub Daemon integrate other AppImages?
+## 2. Will the NX AppHub Daemon integrate AppImages?
 
-By design, it's not intended to integrate other Appimages than those existing as an AppBox.
+By design, it's not intended to integrate AppImages; it's intended to integrate AppBoxes.
 
 If an external AppImage is renamed to match the AppBox format and placed in the `~/.local/bin/nx-apphub/` directory, the daemon may integrate it, but this is not supported behavior.
 
-This is an edge case that bypasses AppBox validation. Future daemon versions may enforce stricter checks, so you should not rely on this behavior.
+This use case is an edge case that bypasses AppBox validation. Future daemon versions may enforce stricter checks, so you should not rely on this behavior.
 
 ## 3. How does NX AppHub Daemon differ from appimaged?
 
-Unlike `appimaged`, which attempts to integrate any AppImage automatically, NX AppHub Daemon specifically handles only AppBox files placed in a dedicated directory. 
+Unlike `appimaged`, which attempts to integrate any AppImage automatically, NX AppHub Daemon handles only AppBox files placed in a dedicated directory. 
 
 This focus avoids unexpected behavior, edge cases, and integration errors.
 
-NX AppHub Daemon also does not require a service to start it, it is a lightweight daemon designed to run silently in the background.
+NX AppHub Daemon also does not require a service to start it; it is a lightweight daemon designed to run silently in the background.
 
 For example, to clarify how they differ, here's a side-by-side comparison:
 
@@ -28,7 +28,7 @@ For example, to clarify how they differ, here's a side-by-side comparison:
 |:--------|:----------|:-----------|
 | Integration Scope     | Integrates any AppImage automatically, regardless of type                                              | Only integrates AppBoxes placed in a specific directory |
 | GUI vs CLI Detection  | No distinction—all integrated into the application menu                                                | Automatically distinguishes between GUI and CLI applications |
-| CLI Applications      | Added to the application menu like GUI apps which can cause confusion when the AppImage "doesn't work" if launched from the application menu | Hidden from the menu if `NoDisplay=true` is set; instead, a ZSH alias is created; CLI apps work as native commands in a shell |
+| CLI Applications      | Added to the application menu like GUI apps, which can confuse when the AppImage "doesn't work" if launched from the application menu | Hidden from the menu if `NoDisplay=true` is set; instead, a ZSH alias is created; CLI apps work as native commands in a shell |
 | GUI Applications      | Integrated into the application menu (launcher and icon)                                               | Integrated into the application menu (launcher and icon) if `NoDisplay=true` is absent |
 | Sandboxing            | Modifies desktop launcher to launch the AppImage using Firejail                                        | NX AppHub Daemon does not handle sandboxing; Users can declaratively sandbox AppBoxes at build time in their YAML, optional for personal use but required for [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps)|
             
@@ -45,9 +45,9 @@ It creates `.desktop` launchers and icon symlinks (or copies) under:
 
 ## 5. Will NX AppHub Daemon support custom AppImages in the future?
 
-No. The daemon is intentionally minimal and focused on predictable behavior by design. Supporting arbitrary AppImage files introduces inconsistency.
+No. The daemon is intentionally minimal and designed to exhibit predictable behavior. Supporting arbitrary AppImage files introduces inconsistency.
 
-## 6. Where does NX AppHub Daemon look for AppBoxes?
+## 6. Where does the NX AppHub Daemon look for AppBoxes?
 
 It watches:
 
@@ -57,9 +57,9 @@ It watches:
 
 Only AppBox files in this directory are processed. Files elsewhere, or with different extensions, are ignored.
 
-## 7. Can I disable NX AppHub Daemon?
+## 7. Can I disable the NX AppHub Daemon?
 
-Yes. While it runs automatically in Nitrux, users can deactivate it like any user-level background service. However, doing so will prevent the automatic integration of AppBoxes.
+Yes. While it runs automatically in Nitrux, users can deactivate it like any user-level background service. However, doing so will prevent AppBoxes from being automatically integrated.
 
 ## 8. Does NX AppHub Daemon manage AppBox removal?
 
@@ -67,10 +67,10 @@ Yes. NX AppHub Daemon will automatically remove the associated desktop launcher 
 
 ## 9. Is NX AppHub Daemon extensible?
 
-No. It is intentionally kept minimal. No plugin system and user-configurable extensions exist. It works based on the assumption that all AppBox files follow a consistent structure.
+No. It is intentionally kept minimal. No plugin system and user-configurable extensions exist. It assumes that all AppBox files follow a consistent structure.
 
 ## 10. How is NX AppHub Daemon different from appimaged in terms of sandboxing?
 
-Unlike `appimaged`, which only launches AppImages inside a Firejail sandbox if Firejail is available, NX AppHub Daemon does not rely on external heuristics to determine if it has to sandbox the application.
+Unlike `appimaged`, which only launches AppImages in a Firejail sandbox when Firejail is available, NX AppHub Daemon does not rely on external heuristics to determine whether to sandbox the application.
 
-Instead, AppBoxes define how they should be launched, including support for sandboxing using Firejail, Firejail, and AppArmor or Bubblewrap, as specified in their YAML definitions; this provides explicit control over sandboxing at build time.
+Instead, AppBoxes define how they should be launched, including support for sandboxing with Firejail, AppArmor, Bubblewrap, or a combination of these, as specified in their YAML definitions; this provides explicit control over sandboxing at build time.
