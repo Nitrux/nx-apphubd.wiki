@@ -4,4 +4,4 @@
 
 Please use the sidebar to the right to navigate this wiki. If information is missing, please create an issue or [create a PR](https://stackoverflow.com/questions/10642928/how-to-pull-request-a-wiki-page-on-github).
 
-NX AppHub Daemon is licensed under the BSD-3-Clause License.
+NX AppHub CLI uses the BSD-3-Clause License.
