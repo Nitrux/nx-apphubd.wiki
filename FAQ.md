@@ -10,13 +10,13 @@ NX AppHub Daemon is a background service that monitors new or removed AppBoxes i
 
 By design, it's not intended to integrate AppImages; it's intended to integrate AppBoxes.
 
-If an external AppImage is renamed to match the AppBox format and placed in the `~/.local/bin/nx-apphub/` directory, the daemon may integrate it, but this is not supported behavior.
+If an AppImage is renamed to match the AppBox format and placed in the `~/.local/bin/nx-apphub/` directory, the daemon may integrate it, but this is not supported behavior.
 
 This use case is an edge case that bypasses AppBox validation. Future daemon versions may enforce stricter checks, so you should not rely on this behavior.
 
 ## 3. How does NX AppHub Daemon differ from appimaged?
 
-Unlike `appimaged`, which attempts to integrate any AppImage automatically, NX AppHub Daemon handles only AppBox files placed in a dedicated directory. 
+Unlike `appimaged`, which attempts to integrate any AppImage automatically, NX AppHub Daemon handles files placed in a dedicated directory. 
 
 This focus avoids unexpected behavior, edge cases, and integration errors.
 
@@ -55,7 +55,7 @@ It watches:
 ~/.local/bin/nx-apphub/
 ```
 
-Only AppBox files in this directory are processed. Files elsewhere, or with different extensions, are ignored.
+Files in this directory are processed. Files elsewhere, or with different extensions, are ignored.
 
 ## 7. Can I disable the NX AppHub Daemon?
 
