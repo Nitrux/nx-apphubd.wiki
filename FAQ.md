@@ -16,7 +16,7 @@ This use case is an edge case that bypasses AppBox validation. Future daemon ver
 
 ## 3. How does NX AppHub Daemon differ from appimaged?
 
-Unlike `appimaged`, which attempts to integrate any AppImage automatically, NX AppHub Daemon handles files placed in a dedicated directory. 
+Unlike `appimaged`, which attempts to integrate any AppImage automatically, the NX AppHub Daemon handles files placed in a dedicated directory. 
 
 This focus avoids unexpected behavior, edge cases, and integration errors.
 
