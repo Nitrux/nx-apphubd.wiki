@@ -27,7 +27,7 @@ For example, to clarify how they differ, here's a side-by-side comparison:
 | Feature | appimaged | NX AppHub Daemon |
 |:--------|:----------|:-----------|
 | Integration Scope     | Integrates any AppImage automatically, regardless of type                                              | Only integrates AppBoxes placed in a specific directory |
-| GUI vs CLI Detection  | No distinction—all integrated into the application menu                                                | Automatically distinguishes between GUI and CLI applications |
+| GUI vs CLI Detection  | No distinction—all integrated into the application menu                                                | Distinguishes between GUI and CLI applications as declared in the app's YAML definition|
 | CLI Applications      | Added to the application menu like GUI apps, which can confuse when the AppImage "doesn't work" if launched from the application menu | Hidden from the menu if `NoDisplay=true` is set; instead, a ZSH alias is created; CLI apps work as native commands in a shell |
 | GUI Applications      | Integrated into the application menu (launcher and icon)                                               | Integrated into the application menu (launcher and icon) if `NoDisplay=true` is absent |
 | Sandboxing            | Modifies desktop launcher to launch the AppImage using Firejail                                        | NX AppHub Daemon does not handle sandboxing; Users can declaratively sandbox AppBoxes at build time in their YAML, optional for personal use but required for [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps)|
