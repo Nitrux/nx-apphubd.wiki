@@ -6,6 +6,10 @@ This FAQ covers naming, usage quirks, and common points of confusion.
 
 NX AppHub Daemon is a background service that monitors new or removed AppBoxes in the system and integrates them with the desktop—including `.desktop` files, icons, and file associations—without requiring root access.
 
+In daemon documentation, "AppBox" refers to managed bundles produced from curated YAML definitions that follow the AppBox policy in NX AppHub/NX AppHub Apps (Nitrux baseline alignment, trusted repository policy, and curated sandbox/runtime rules).
+
+This wording follows the canonical AppBox definition in [NX AppHub FAQ → 1. Why are the files called AppBoxes?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#1-why-are-the-files-called-appboxes).
+
 ## 2. Will the NX AppHub Daemon integrate AppImages?
 
 By design, it's not intended to integrate AppImages; it's intended to integrate AppBoxes.
