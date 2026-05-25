@@ -12,11 +12,11 @@ This wording follows the canonical AppBox definition in [NX AppHub FAQ → 1. Wh
 
 ## 2. Will the NX AppHub Daemon integrate AppImages?
 
-By design, it's not intended to integrate AppImages; it's intended to integrate AppBoxes.
+Supported behavior is AppBox integration, not generic AppImage integration.
 
-If an AppImage is renamed to match the AppBox format and placed in the `~/.local/bin/nx-apphub/` directory, the daemon may integrate it, but this is not supported behavior.
+If an AppImage is renamed to match the AppBox filename pattern and placed in the `~/.local/bin/nx-apphub/` directory, the daemon may still integrate it, but this is unsupported behavior.
 
-This use case is an edge case that bypasses AppBox validation. Future daemon versions may enforce stricter checks, so you should not rely on this behavior.
+This edge case bypasses AppBox validation. Future daemon versions may enforce stricter checks, so you should not rely on this behavior.
 
 ## 3. How does NX AppHub Daemon differ from appimaged?
 
@@ -30,7 +30,7 @@ For example, to clarify how they differ, here's a side-by-side comparison:
 
 | Feature | appimaged | NX AppHub Daemon |
 |:--------|:----------|:-----------|
-| Integration Scope     | Integrates any AppImage automatically, regardless of type                                              | Only integrates AppBoxes placed in a specific directory |
+| Integration Scope     | Integrates any AppImage automatically, regardless of type                                              | Supported scope: AppBoxes in a specific directory. Renamed arbitrary AppImages may be picked up as unsupported edge cases |
 | GUI vs CLI Detection  | No distinction—all integrated into the application menu                                                | Distinguishes between GUI and CLI applications as declared in the app's YAML definition|
 | CLI Applications      | Added to the application menu like GUI apps, which can confuse when the AppImage "doesn't work" if launched from the application menu | Hidden from the menu if `NoDisplay=true` is set; instead, a ZSH alias is created; CLI apps work as native commands in a shell |
 | GUI Applications      | Integrated into the application menu (launcher and icon)                                               | Integrated into the application menu (launcher and icon) if `NoDisplay=true` is absent |
